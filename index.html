@@ -20,6 +20,9 @@
       --ink: #12263a;
       --muted: #64748b;
       --bg: #f4f7fa;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --warning-text: #92400e;
     }
 
     body {
@@ -44,9 +47,7 @@
       overflow-y: auto;
       transition: left 0.3s ease;
     }
-
     .sidebar.active { left: 0; }
-
     .sidebar::-webkit-scrollbar { width: 6px; }
     .sidebar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
 
@@ -77,9 +78,7 @@
       border-left: 3px solid transparent;
       transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
-
     .sidebar-menu a i { width: 22px; text-align: center; color: var(--teal); }
-
     .sidebar-menu a:hover {
       background: var(--teal-light);
       color: var(--teal);
@@ -126,7 +125,6 @@
       font-size: 1.1rem;
       transition: all 0.2s ease;
     }
-
     .menu-toggle:hover {
       border-color: var(--teal);
       color: var(--teal);
@@ -159,7 +157,6 @@
       position: relative;
       overflow: hidden;
     }
-
     header::after {
       content: "";
       position: absolute;
@@ -227,8 +224,10 @@
       transform: translateY(20px);
       animation: rise 0.6s ease forwards;
     }
-    .card:nth-child(2) { animation-delay: 0.1s; }
-    .card:nth-child(3) { animation-delay: 0.2s; }
+    .card:nth-child(2) { animation-delay: 0.08s; }
+    .card:nth-child(3) { animation-delay: 0.16s; }
+    .card:nth-child(4) { animation-delay: 0.24s; }
+    .card:nth-child(5) { animation-delay: 0.32s; }
 
     @keyframes rise {
       to { opacity: 1; transform: translateY(0); }
@@ -258,6 +257,21 @@
       font-size: 0.92rem;
       margin: 0.6rem 0 1.6rem;
     }
+
+    /* ===== Notice ===== */
+    .notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: var(--warning-text);
+      padding: 0.9rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+    .notice i { margin-top: 0.2rem; }
 
     /* ===== Service buttons ===== */
     .button-group {
@@ -312,6 +326,45 @@
     }
     .btn:hover i { background: var(--teal); color: #ffffff; }
     .btn:hover::after { transform: translateX(4px); color: var(--teal); }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+    .btn-primary i { background: rgba(255, 255, 255, 0.15); color: #ffffff; }
+    .btn-primary::after { color: rgba(255, 255, 255, 0.6); }
+    .btn-primary:hover {
+      background: #0d766c;
+      border-color: #0d766c;
+      box-shadow: 0 8px 20px rgba(15, 138, 126, 0.3);
+    }
+    .btn-primary:hover i { background: rgba(255, 255, 255, 0.25); color: #ffffff; }
+    .btn-primary:hover::after { color: #ffffff; }
+
+    /* ===== Alur pendaftaran ===== */
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .flow-step {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      background: var(--teal-light);
+      color: var(--teal);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .flow-arrow {
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
 
     /* ===== Looker ===== */
     .looker-container {
@@ -409,6 +462,8 @@
       .card { padding: 1.4rem; }
       .looker-container iframe { height: 380px; }
       .download-card { flex-direction: column; text-align: center; gap: 1.25rem; }
+      .flow { flex-direction: column; align-items: flex-start; }
+      .flow-arrow { transform: rotate(90deg); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -429,6 +484,8 @@
 
     <div class="sidebar-header">Pilih Pelayanan</div>
     <ul class="sidebar-menu">
+      <li><a href="#pendaftaran-kelompok"><i class="fa-solid fa-user-group"></i><span>Pendaftaran Kelompok</span></a></li>
+      <li><a href="#pendaftaran-anggota"><i class="fa-solid fa-user-plus"></i><span>Pendaftaran Anggota</span></a></li>
       <li><a href="tamu dan agenda.html"><i class="fa-solid fa-user-check"></i><span>Tamu &amp; Agenda Surat</span></a></li>
       <li><a href="kas.html"><i class="fa-solid fa-wallet"></i><span>Kas Kelompok</span></a></li>
       <li><a href="produksi.html"><i class="fa-solid fa-industry"></i><span>Produksi &amp; Hasil Tangkapan</span></a></li>
@@ -464,22 +521,70 @@
     <div class="hero-inner">
       <span class="hero-badge"><i class="fa-solid fa-water"></i> Sistem Informasi Manajemen</span>
       <h1>Sistem Informasi Manajemen Perikanan</h1>
-      <p>Selamat datang di portal layanan kelompok 2. Akses berbagai layanan POKDAKAN secara cepat, mudah, dan terintegrasi dalam satu platform.</p>
+      <p>Selamat datang di portal layanan kelompok 2. Daftarkan kelompok melalui Google Form, lalu pendaftaran anggota akan menyesuaikan dengan kelompok yang telah terdaftar. Data disajikan melalui Looker Studio dan Google Spreadsheet.</p>
     </div>
   </header>
 
   <!-- Konten -->
   <main class="container">
+    <!-- Pendaftaran Kelompok -->
+    <section class="card" id="pendaftaran-kelompok">
+      <h2 class="section-title">Pendaftaran Kelompok</h2>
+      <p class="welcome-text">Daftarkan kelompok POKDAKAN terlebih dahulu melalui Google Form. Data yang masuk akan otomatis tersimpan di Google Spreadsheet dan menjadi dasar pilihan kelompok pada pendaftaran anggota.</p>
+
+      <div class="flow">
+        <span class="flow-step"><i class="fa-solid fa-user-group"></i> 1. Daftarkan Kelompok</span>
+        <i class="fa-solid fa-arrow-right flow-arrow"></i>
+        <span class="flow-step"><i class="fa-solid fa-table"></i> 2. Data masuk Spreadsheet</span>
+        <i class="fa-solid fa-arrow-right flow-arrow"></i>
+        <span class="flow-step"><i class="fa-solid fa-user-plus"></i> 3. Daftarkan Anggota</span>
+      </div>
+
+      <div class="notice">
+        <i class="fa-solid fa-circle-info"></i>
+        <div>
+          <strong>Catatan teknis:</strong> Ganti tautan di bawah dengan URL Google Form "Pendaftaran Kelompok" yang telah Anda buat. Pastikan Form tersebut terhubung ke Google Spreadsheet sebagai respons otomatis, dan pertanyaan "Nama Kelompok" dibuat sebagai pilihan (dropdown) yang diambil dari Spreadsheet kelompok.
+        </div>
+      </div>
+
+      <div class="button-group">
+        <a href="GANTI_DENGAN_LINK_GFORM_PENDAFTARAN_KELOMPOK" class="btn btn-primary" target="_blank" rel="noopener">
+          <i class="fa-solid fa-user-group"></i> Buka Form Pendaftaran Kelompok
+        </a>
+        <a href="GANTI_DENGAN_LINK_SPREADSHEET_DATA_KELOMPOK" class="btn" target="_blank" rel="noopener">
+          <i class="fa-solid fa-table"></i> Lihat Data Kelompok (Spreadsheet)
+        </a>
+      </div>
+    </section>
+
+    <!-- Pendaftaran Anggota -->
+    <section class="card" id="pendaftaran-anggota">
+      <h2 class="section-title">Pendaftaran Anggota</h2>
+      <p class="welcome-text">Setelah kelompok terdaftar, pengguna dapat mendaftarkan anggota melalui Google Form. Pada Form anggota, sertakan pertanyaan "Nama Kelompok" berupa dropdown yang terhubung ke Spreadsheet data kelompok agar pilihannya selalu menyesuaikan.</p>
+
+      <div class="flow">
+        <span class="flow-step"><i class="fa-solid fa-user-group"></i> Kelompok terdaftar</span>
+        <i class="fa-solid fa-arrow-right flow-arrow"></i>
+        <span class="flow-step"><i class="fa-solid fa-user-plus"></i> Daftarkan Anggota</span>
+        <i class="fa-solid fa-arrow-right flow-arrow"></i>
+        <span class="flow-step"><i class="fa-solid fa-chart-line"></i> Data tampil di Looker Studio</span>
+      </div>
+
+      <div class="button-group">
+        <a href="https://forms.gle/4BUfnEujVo6kTsZ48" class="btn btn-primary" target="_blank" rel="noopener">
+          <i class="fa-solid fa-user-plus"></i> Buka Form Pendaftaran Anggota
+        </a>
+        <a href="https://docs.google.com/spreadsheets/d/1CdJk64bS35W9R3e9ZByoKcrijJKmO16m83tek9mzhJ4/edit?usp=sharing" class="btn" target="_blank" rel="noopener">
+          <i class="fa-solid fa-users"></i> Lihat Data Anggota (Spreadsheet)
+        </a>
+      </div>
+    </section>
+
+    <!-- Layanan lain -->
     <section class="card">
       <h2 class="section-title">Layanan Utama</h2>
       <p class="welcome-text">Silakan pilih layanan yang tersedia untuk melanjutkan.</p>
       <div class="button-group">
-        <a href="https://forms.gle/4BUfnEujVo6kTsZ48" class="btn" target="_blank" rel="noopener">
-          <i class="fa-solid fa-user-plus"></i> Pendaftaran Anggota
-        </a>
-        <a href="https://docs.google.com/spreadsheets/d/1CdJk64bS35W9R3e9ZByoKcrijJKmO16m83tek9mzhJ4/edit?usp=sharing" class="btn" target="_blank" rel="noopener">
-          <i class="fa-solid fa-users"></i> Data Anggota
-        </a>
         <a href="https://forms.gle/C3t8CkTi6MbfLqrXA" class="btn" target="_blank" rel="noopener">
           <i class="fa-solid fa-star"></i> Tingkat Kepuasan
         </a>
@@ -489,9 +594,10 @@
       </div>
     </section>
 
+    <!-- Analisis Data -->
     <section class="card">
       <h2 class="section-title">Analisis Data</h2>
-      <p class="welcome-text">Dashboard interaktif yang diperbarui secara berkala.</p>
+      <p class="welcome-text">Dashboard interaktif yang diperbarui secara berkala berdasarkan data dari Google Spreadsheet.</p>
       <div class="looker-container">
         <iframe
           src="https://datastudio.google.com/embed/reporting/c6ea3719-4692-4c11-894d-aa2a5ca56289/page/page_12345"
@@ -505,6 +611,7 @@
       </span>
     </section>
 
+    <!-- Download -->
     <section class="card download-card">
       <div class="download-icon" aria-hidden="true"><i class="fa-solid fa-file-excel"></i></div>
       <div>
